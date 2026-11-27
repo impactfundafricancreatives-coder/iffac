@@ -16,10 +16,14 @@ const links = [
   { label: "Community", href: "/community" },
 ];
 
+// Routes that suppress the Apply CTA (invitation-only event pages).
+const hideApplyCtaOn = ["/events/five-years"];
+
 export function Navigation() {
   const pathname  = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen]         = useState(false);
+  const hideApplyCta = hideApplyCtaOn.includes(pathname);
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 80);
@@ -104,14 +108,16 @@ export function Navigation() {
           </nav>
 
           {/* CTA — Apply only */}
-          <div className="hidden lg:flex items-center">
-            <Link
-              href="/apply"
-              className="text-xs font-bold px-5 py-2.5 bg-[#EA6B0E] text-[#1C1C1C] hover:bg-[#FF7A1A] transition-colors duration-200 whitespace-nowrap"
-            >
-              Apply Now
-            </Link>
-          </div>
+          {!hideApplyCta && (
+            <div className="hidden lg:flex items-center">
+              <Link
+                href="/apply"
+                className="text-xs font-bold px-5 py-2.5 bg-[#EA6B0E] text-[#1C1C1C] hover:bg-[#FF7A1A] transition-colors duration-200 whitespace-nowrap"
+              >
+                Apply Now
+              </Link>
+            </div>
+          )}
 
           {/* Mobile burger */}
           <button
@@ -147,12 +153,14 @@ export function Navigation() {
                 </Link>
               ))}
             </nav>
-            <Link
-              href="/apply"
-              className="mt-auto inline-flex items-center justify-center bg-[#EA6B0E] text-[#1C1C1C] text-sm font-bold px-6 py-4 hover:bg-[#FF7A1A] transition-colors"
-            >
-              Apply for Funding →
-            </Link>
+            {!hideApplyCta && (
+              <Link
+                href="/apply"
+                className="mt-auto inline-flex items-center justify-center bg-[#EA6B0E] text-[#1C1C1C] text-sm font-bold px-6 py-4 hover:bg-[#FF7A1A] transition-colors"
+              >
+                Apply for Funding →
+              </Link>
+            )}
           </div>
         </div>
       )}
