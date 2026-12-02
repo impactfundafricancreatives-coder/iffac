@@ -313,8 +313,8 @@ export default function FiveYearsPage() {
           </div>
           <div className="pics">
             <Image
-              src="/events/five-years/lobby.jpg"
-              alt="The lobby at Kempinski Hotel Gold Coast City"
+              src="/events/five-years/cedar-garden.jpg"
+              alt="Cedar Garden at Kempinski Hotel Gold Coast City"
               fill
               sizes="(max-width: 900px) 100vw, 520px"
             />
