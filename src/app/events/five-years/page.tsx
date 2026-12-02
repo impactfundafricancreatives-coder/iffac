@@ -9,54 +9,56 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Five Years of IFFAC · 2 December 2026, Accra",
     description:
-      "We launched IFFAC in Paris in October 2021. On 2 December we mark five years at home in Accra, with the designers, weavers and scholars whose work filled them.",
+      "An invitation-only cultural cocktail reception in Cedar Garden, Kempinski Hotel Gold Coast City, Accra. Doors 18:00, programme from 19:15.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Five Years of IFFAC · 2 December 2026, Accra",
+    description:
+      "An invitation-only cultural cocktail reception in Cedar Garden, Kempinski Hotel Gold Coast City, Accra. Doors 18:00, programme from 19:15.",
   },
 };
 
-const stations = {
-  first: [
-    { n: "1", title: "Legacy screens", detail: "Five years of IFFAC on screen" },
-    { n: "2", title: "Brochures and visuals", detail: "Print and photography from past projects" },
-    {
-      n: "3",
-      title: "Human mannequins",
-      detail: "Looks from our Ghana incubator brands, with designers from Nigeria and Togo",
-    },
-    { n: "4", title: "Women weavers from the North", detail: "With the Nubuke Foundation" },
-    { n: "5", title: "Live kente weaving", detail: "A master weaver from Bonwire" },
-  ],
-  second: [
-    { n: "6", title: "BlueCrest scholars", detail: "Scholarship recipients and their work" },
-    { n: "7", title: "Kayayei programme", detail: null },
-    { n: "8", title: "Recycle, Rework, Reuse", detail: "Our sustainability work" },
-    { n: "9", title: "The next five years", detail: null },
-  ],
-};
+const inTheRoom = [
+  {
+    n: "1",
+    title: "The fashion exhibition",
+    detail: "21 looks from 7 designers, in designer booths",
+  },
+  { n: "2", title: "Live weaving", detail: null },
+  {
+    n: "3",
+    title: "Art works and the impact mural",
+    detail: "With the Nubuke Foundation",
+  },
+  { n: "4", title: "Five years of IFFAC", detail: "The story on the stage screen" },
+  { n: "5", title: "Pull-up banners", detail: null },
+];
 
 const runningOrder = [
   {
     time: "18:00",
     segment:
-      "Doors open: drumming and dancing, stations, live weaving, models, canapés and cocktails",
+      "Doors open: welcome troupe, fashion exhibition, live weaving, art, canapés and cocktails",
   },
-  { time: "18:30", segment: "Young artist set" },
-  { time: "18:50", segment: "Spoken word" },
-  { time: "19:00", segment: "Dignitaries arrive at the holding room; guests explore the stations" },
-  { time: "About 19:45", segment: "Dignitary entrance and walk-through of the exhibition" },
-  { time: "20:00", segment: "Formal programme, about 40 minutes", formal: true },
-  { time: "20:40", segment: "Headline performance (Rocky Dawuni, to be confirmed)" },
-  { time: "21:00", segment: "Partner introductions to heads of state; dignitaries depart" },
-  { time: "21:00 to 22:00", segment: "Networking: cultural music, then DJ" },
-];
-
-const formalProgramme = [
-  { item: "Roberta Annan: five years of IFFAC", minutes: 5 },
-  { item: "The former President: culture and cultural exchange", minutes: 7 },
-  { item: "Two BlueCrest scholars", minutes: 4 },
-  { item: "Incubator alumni, including Kelvin and a Nigerian alumna", minutes: 8 },
-  { item: "Sustainability: Recycle, Rework, Reuse and Kaya Loop", minutes: 3 },
-  { item: "Lead partner, Zoomlion", minutes: 3 },
-  { item: "Grants presentation, if funds allow", minutes: 8 },
+  { time: "19:15", segment: "Formal programme begins, with Dr. Ashley Milton as MC" },
+  { time: "19:20", segment: "Spoken word, InCoreReact (Afin & Bonkua)" },
+  { time: "19:30", segment: "BlueCrest scholars" },
+  { time: "19:37", segment: "Incubator alumni, Attoh Tetteh" },
+  { time: "19:42", segment: "Nubuke Foundation remarks" },
+  { time: "19:47", segment: "Cocktails and networking" },
+  {
+    time: "20:00",
+    segment:
+      "Remarks: Roberta Annan, founder of IFFAC; CEO of the Olusegun Obasanjo Foundation",
+  },
+  { time: "20:10", segment: "Spoken word, second set, InCoreReact" },
+  { time: "20:20", segment: "Funke Obasanjo" },
+  { time: "20:23", segment: "Keynote address" },
+  { time: "20:30", segment: "Guests stay in the garden, with more refreshments" },
+  { time: "20:50", segment: "Acoustic guitar, Nene Leaks" },
+  { time: "21:00", segment: "Grants presentation" },
+  { time: "21:10", segment: "Dancing and networking, with a DJ, until 22:00" },
 ];
 
 export default function FiveYearsPage() {
@@ -101,14 +103,6 @@ export default function FiveYearsPage() {
         .fy .item.t:before{background:var(--color-orange);border-color:var(--color-orange)}
         .fy .item .time{font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--color-orange);text-transform:uppercase}
         .fy .item h3{font-size:24px;color:#fff;line-height:1.3;max-width:620px}
-
-        /* formal programme, nested in the 20:00 item */
-        .fy .formal{margin:16px 0 0;max-width:620px}
-        .fy .formal ol{margin:0;padding:0;border-top:1px solid #3a3a3a}
-        .fy .formal li{list-style:none;display:grid;grid-template-columns:26px 1fr auto;gap:0 14px;padding:11px 0;border-bottom:1px solid #3a3a3a;align-items:baseline}
-        .fy .formal .n{font-family:var(--font-display);font-size:18px;color:var(--color-orange);line-height:1.4}
-        .fy .formal b{font-weight:500;font-size:16px;color:#D8D8D8}
-        .fy .formal .dur{font-size:13px;color:#8E8E8E;white-space:nowrap}
 
         /* room */
         .fy .room{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin-top:50px;border-top:1px solid #E2E0DC}
@@ -185,7 +179,7 @@ export default function FiveYearsPage() {
               <b>Wednesday 2 December 2026</b>18:00 to 22:00
             </div>
             <div>
-              <b>Kempinski Hotel Gold Coast City</b>Accra
+              <b>Cedar Garden, Kempinski Hotel</b>Gold Coast City, Accra
             </div>
             <div>
               <b>African Glam</b>Dress code
@@ -202,7 +196,7 @@ export default function FiveYearsPage() {
         <div className="wrap about">
           <div>
             <p className="eyebrow">About the evening</p>
-            <h2>A standing reception, built around the work.</h2>
+            <h2>A cultural cocktail reception in Cedar Garden.</h2>
           </div>
           <div style={{ paddingTop: 42 }}>
             <p>
@@ -211,10 +205,10 @@ export default function FiveYearsPage() {
               Leaders&apos; Dialogue on Africa, which runs in Accra from 2 to 5 December.
             </p>
             <p>
-              There is no seated dinner. Around the room are nine stations, from a master weaver
-              from Bonwire at the loom to the BlueCrest scholars and the women trained through our
-              Kayayei programme. Someone from the work stands at each one, so come ready to ask
-              questions.
+              There is no seated dinner. The whole evening is in one place, Cedar Garden. Doors
+              open at 18:00 and the formal programme begins at 19:15, so there is time first to
+              walk the fashion exhibition and watch the live weaving. Someone from the work stands
+              at each booth, so come ready to ask questions.
             </p>
             <p className="small">
               Guests include invited delegations, our partners and investors, and IFFAC&apos;s alumni
@@ -231,22 +225,12 @@ export default function FiveYearsPage() {
           <h2>On the night</h2>
           <div className="prog">
             {runningOrder.map((r, i) => (
-              <div key={r.time} className={i === 0 || i === runningOrder.length - 1 ? "item t" : "item"}>
+              <div
+                key={r.time}
+                className={i === 0 || i === runningOrder.length - 1 ? "item t" : "item"}
+              >
                 <div className="time">{r.time}</div>
                 <h3>{r.segment}</h3>
-                {r.formal && (
-                  <div className="formal">
-                    <ol>
-                      {formalProgramme.map((f, n) => (
-                        <li key={f.item}>
-                          <span className="n">{n + 1}</span>
-                          <b>{f.item}</b>
-                          <span className="dur">{f.minutes} min</span>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-                )}
               </div>
             ))}
           </div>
@@ -257,26 +241,26 @@ export default function FiveYearsPage() {
       <section>
         <div className="wrap">
           <p className="eyebrow">In the room</p>
-          <h2>Nine stations</h2>
+          <h2>The work on show</h2>
           <div className="room">
             <ol>
-              {stations.first.map((s) => (
-                <li key={s.n}>
-                  <span className="n">{s.n}</span>
+              {inTheRoom.slice(0, 3).map((r) => (
+                <li key={r.n}>
+                  <span className="n">{r.n}</span>
                   <div>
-                    <b>{s.title}</b>
-                    {s.detail && <span className="d">{s.detail}</span>}
+                    <b>{r.title}</b>
+                    {r.detail && <span className="d">{r.detail}</span>}
                   </div>
                 </li>
               ))}
             </ol>
-            <ol start={6}>
-              {stations.second.map((s) => (
-                <li key={s.n}>
-                  <span className="n">{s.n}</span>
+            <ol start={4}>
+              {inTheRoom.slice(3).map((r) => (
+                <li key={r.n}>
+                  <span className="n">{r.n}</span>
                   <div>
-                    <b>{s.title}</b>
-                    {s.detail && <span className="d">{s.detail}</span>}
+                    <b>{r.title}</b>
+                    {r.detail && <span className="d">{r.detail}</span>}
                   </div>
                 </li>
               ))}
@@ -295,16 +279,24 @@ export default function FiveYearsPage() {
               <div>
                 <dt>Venue</dt>
                 <dd>
-                  Kempinski Hotel Gold Coast City, Accra
+                  Cedar Garden, Kempinski Hotel Gold Coast City, Accra
                   <br />
-                  <a className="more" href="#">
+                  <a
+                    className="more"
+                    href="https://www.google.com/maps/search/?api=1&query=Kempinski+Hotel+Gold+Coast+City+Accra"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     Map &rarr;
                   </a>
                 </dd>
               </div>
               <div>
                 <dt>Arrival</dt>
-                <dd>Doors open at 18:00, and the stations are open all evening.</dd>
+                <dd>
+                  Doors open at 18:00. The formal programme begins at 19:15, so there is time
+                  before it to walk the exhibition and watch the live weaving.
+                </dd>
               </div>
               <div>
                 <dt>Entry</dt>
@@ -409,6 +401,12 @@ export default function FiveYearsPage() {
                 height={46}
                 style={{ height: 46, width: "auto" }}
               />
+            </div>
+          </div>
+          <div>
+            <div className="lab">Venue partner</div>
+            <div className="logos">
+              <span className="txt">Kempinski Hotel Gold Coast City</span>
             </div>
           </div>
         </div>
